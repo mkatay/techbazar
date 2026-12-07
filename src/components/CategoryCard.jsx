@@ -1,14 +1,25 @@
 import { FaQuestion } from "react-icons/fa6";
-import { icons } from "../util";
+import * as FaIcons from "react-icons/fa6";
 
+export const CategoryCard = ({ icon, id, name, description }) => {
+  const ReactIcon = FaIcons[icon] || FaQuestion;
 
-export const CategoryCard = ({ category }) => {
-  const Icon = icons[category.icon]|| FaQuestion;
+  const handleClick=()=>{
+
+  }
 
   return (
-    <div>
-      {Icon && <Icon size={35} />}
-      <h3>{category.name}</h3>
+    <div onClick={handleClick}>
+      {
+        <label className="card bg-slate-600 text-indigo-50 h-full">
+          <input type="checkbox" name="card-urgent-1" />
+          <div className="card-body">
+            <ReactIcon size={35} />
+            <h2 className="card-title text-amber-200">{name}</h2>
+            <p>{description}</p>
+          </div>
+        </label>
+      }
     </div>
   );
 };
