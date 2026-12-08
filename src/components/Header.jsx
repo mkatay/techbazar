@@ -4,6 +4,7 @@ import { GrTechnology } from "react-icons/gr";
 import { useContext } from 'react';
 import { UserContext } from '../context/UserContext';
 import { FaCircleUser, FaRightFromBracket, FaRightToBracket } from 'react-icons/fa6';
+import { MdLogin, MdLogout } from 'react-icons/md';
 
 
 export const Header = () => {
@@ -35,17 +36,21 @@ export const Header = () => {
 
           <NavLink to="/products" className={navLinkClass}>Termékek</NavLink>
 
-          {isLoggedIn ? 
-          <>
-          <span className="text-white text-sm flex flex-col items-center ">
-            <FaCircleUser/>
-            <span className='text-[8px]'>{user.displayName}</span>
-          </span>    
-          <button onClick={handleLogout} title="Kijelentkezés" className='text-amber-100'><FaRightFromBracket size={22} /></button>
+        {isLoggedIn  ?
+        <>
+          <NavLink to="/add-product" className={navLinkClass}>
+            Hirdetés feladása
+          </NavLink>
+
+          <div className="w-10 rounded-full ">
+             <img className='rounded-full' src={user.photoURL} alt={user.displayName} />
+          </div>
+          <button className="text-amber-100" onClick={handleLogout} ><MdLogout /></button>
           </>
-        : 
-          <NavLink to="/login" className={navLinkClass}><FaRightToBracket size={22} /></NavLink>
-        }        
+        :
+           <NavLink to="/login"  className={navLinkClass}><MdLogin /></NavLink>
+        }
+        
         </div>
 
       </div>

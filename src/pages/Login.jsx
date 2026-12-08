@@ -1,26 +1,32 @@
-import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-import { auth } from "../firebase";
-import { useNavigate } from "react-router";
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import React from 'react'
+import { auth } from '../firebase';
+import { useNavigate } from 'react-router';
+import { saveUser } from '../api';
 
-const provider = new GoogleAuthProvider();
+const provider=new GoogleAuthProvider()
+
 
 export const Login = () => {
-    const navigate=useNavigate()
-
-  const handleLogin = async () => {
+  const navigate=useNavigate()
+  const handleLogin=async ()=>{
     try {
-      await signInWithPopup(auth, provider);
-      navigate('/')
+      const result= await signInWithPopup(auth,provider)
+      const success=await saveUser(result.user)
+      if(success)   navigate('/')
+      else console.log('nem sikerült a mentés a users-be!');
+      
+      
     } catch (error) {
-      console.error("Bejelentkezési hiba:", error);
+     console.log("Bejelentkezési hiba:",error);
+      
     }
-  };
+  }
 
   return (
-    <div className="flex justify-center mt-10">
-      <button onClick={handleLogin} className="btn btn-primary">
-        Bejelentkezés Google-fiókkal
-      </button>
+    <div className='p-4 text-center'>
+      <button className='btn btn-accent ' onClick={handleLogin}>Bejelentkezés Google fiókkal</button>
     </div>
-  );
-};
+  )
+}
+
