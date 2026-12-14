@@ -1,4 +1,4 @@
-import { addDoc, collection, getDocs } from "firebase/firestore";
+import { addDoc, collection, getDocs, onSnapshot } from "firebase/firestore";
 import { db } from "./firebase";
 import { doc,getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 
@@ -51,4 +51,27 @@ export const saveUser=async (user)=>{
 export const addProduct = async (product) => {
   const docRef = await addDoc(collection(db, "products"), {...product, createdAt: serverTimestamp()  });
   return docRef.id;
+};
+
+/*export const getProductsRealtime = (callback,filter={}) => {
+  return onSnapshot(collection(db, "products"), (snapshot) => {
+                                            const productList = snapshot.docs.map((doc) => ({ id: doc.id,  ...doc.data()  }));
+                                            callback(productList);
+                                            }
+  ) }
+                                            */
+
+export const getProductsRealtime = (callback, filter = {}) => {
+  let productsQuery = collection(db, "products");
+  const conditions = [];
+  if (filter.categoryId) conditions.push(where("categoryId", "==", filter.categoryId))
+  if (filter.searchedTitle) {
+    conditions.push(where("title", ">=", filter.searchedTitle));
+    conditions.push(where("title", "<=", filter.searchedTitle ));
+  }
+  if (conditions.length > 0) productsQuery = query(productsQuery, ...conditions)
+  return onSnapshot(productsQuery, (snapshot) => {
+    const productList = snapshot.docs.map((doc) => ({id: doc.id,...doc.data()}));
+    callback(productList);
+  });
 };

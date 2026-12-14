@@ -6,18 +6,22 @@ import { useContext } from "react";
 import { CategContext } from "../context/CategContext";
 import { UserContext } from "../context/UserContext";
 import Swal from "sweetalert2";
+import { MdDeleteForever } from "react-icons/md";
+import { ImageUpload } from "../components/ImageUpload";
+import { uploadImage } from "../cloudinaryAPI";
 
 
 
 export const AddProduct = () => {
     const {categories,conditions}=useContext(CategContext)
     const {user}=useContext(UserContext)
+    const [images, setImages] = useState([])
 
     const emptyProduct= {title: "",description: "",price: "",categoryId: "",condition: "",userId:user.uid,images:[]}
 
     const {register,handleSubmit,reset,formState: { errors }} = useForm({defaultValues:emptyProduct});
 
-    const myHandleSubmit =async (data) => {
+    /*const myHandleSubmit =async (data) => {
         console.log(data);
         try {
              await addProduct(data)
@@ -25,13 +29,38 @@ export const AddProduct = () => {
         } catch (error) {
             console.log(error);
             Swal.fire({
-                icon: "error",
+                icon: "error",   
                 title: "Oops...",
                 text: "Nem sikerült a hirdetés feladása!",
             });           
         }
       
-    };
+    };*/
+    const myHandleSubmit = async (data) => {
+    try {
+        // Képek feltöltése Cloudinaryra
+        const uploadedImages = await Promise.all(images.map(file => uploadImage(file)));
+        data.images = uploadedImages; // Képek URL-jeinek hozzáadása az adatokhoz
+        await addProduct(data);        // Termék mentése Firestore-ba
+        await Swal.fire({
+            icon: "success",
+            title: "Sikeres hirdetésfeladás!",
+            confirmButtonText: "Rendben"
+        });
+
+        reset();
+        setImages([]);
+
+    } catch (error) {
+        console.error(error);
+
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Nem sikerült a hirdetés feladása!"
+        });
+    }
+};
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -85,9 +114,7 @@ export const AddProduct = () => {
 
         <fieldset className="fieldset">
             <label className="label">Termékképek</label>
-            <div className="border-2 border-dashed border-base-300 rounded-xl p-8 text-center">
-                A képfeltöltést később Cloudinary segítségével valósítjuk meg.
-            </div>
+              <ImageUpload  images={images}  setImages={setImages} />
         </fieldset>
 
         <div className="card-actions justify-end mt-4">
