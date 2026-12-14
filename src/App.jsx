@@ -17,7 +17,7 @@ export const myRouter = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'products', element: <Products /> },
-      { path: 'products/', element: <Products /> },
+      { path: 'products/:categoryId', element: <Products /> },
       { path: 'login', element: <Login /> },
       {
         element: <ProtectedRoute />,

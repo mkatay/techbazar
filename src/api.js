@@ -1,4 +1,4 @@
-import { addDoc, collection, getDocs, onSnapshot } from "firebase/firestore";
+import { addDoc, collection, getDocs, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "./firebase";
 import { doc,getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 
@@ -67,7 +67,7 @@ export const getProductsRealtime = (callback, filter = {}) => {
   if (filter.categoryId) conditions.push(where("categoryId", "==", filter.categoryId))
   if (filter.searchedTitle) {
     conditions.push(where("title", ">=", filter.searchedTitle));
-    conditions.push(where("title", "<=", filter.searchedTitle ));
+    conditions.push(where("title", "<=", filter.searchedTitle  + "\uf8ff"));//hogy a keresett szöveggel kezdődő címeket is megkapopjuk
   }
   if (conditions.length > 0) productsQuery = query(productsQuery, ...conditions)
   return onSnapshot(productsQuery, (snapshot) => {

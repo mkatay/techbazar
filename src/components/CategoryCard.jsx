@@ -1,11 +1,13 @@
 import { FaQuestion } from "react-icons/fa6";
 import * as FaIcons from "react-icons/fa6";
+import { useNavigate } from "react-router";
 
 export const CategoryCard = ({ icon, id, name, description }) => {
   const ReactIcon = FaIcons[icon] || FaQuestion;
+  const navigate=useNavigate()
 
   const handleClick=()=>{
-
+    navigate('/products/'+id)
   }
 
   return (

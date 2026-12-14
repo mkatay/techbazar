@@ -6,7 +6,7 @@ export const ProductImages = ({ images }) => {
 
   const [open, setOpen] = useState(false);
 
-const slides = images.length > 0  ? images.map((image) => ({ src: image.url })) : [{ src: "noImage.jpg" }];
+const slides = images.length > 0  ? images.map((image) => ({ src: image.url })) : [{ src: "/noImage.jpg" }];
 
   return (
     <>
