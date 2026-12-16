@@ -8,6 +8,8 @@ import { Products } from './pages/Products'
 import { Login } from './pages/Login'
 import { AddProduct } from './pages/AddProduct'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { Admin } from './pages/Admin'
+import { AdminRoute } from './components/AdminRoute.jsx'
 
 
 export const myRouter = createBrowserRouter([
@@ -23,6 +25,13 @@ export const myRouter = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
             { path: 'add-product', element: <AddProduct /> },
+        ]
+      },
+      // Csak admin számára elérhető oldalak
+      {
+        element: <AdminRoute />,
+        children: [
+          { path: 'admin', element: <Admin /> },
         ]
       }
     ]

@@ -38,6 +38,7 @@ export const AddProduct = () => {
     };*/
     const myHandleSubmit = async (data) => {
     try {
+        data={...data,title_tolowercase:data.title.toLowerCase()}
         // Képek feltöltése Cloudinaryra
         const uploadedImages = await Promise.all(images.map(file => uploadImage(file)));
         data.images = uploadedImages; // Képek URL-jeinek hozzáadása az adatokhoz

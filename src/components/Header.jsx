@@ -8,7 +8,8 @@ import { MdLogin, MdLogout } from 'react-icons/md';
 
 
 export const Header = () => {
-   const { user, isLoggedIn, logoutUser } = useContext(UserContext);
+   const { user, isLoggedIn, logoutUser,userData } = useContext(UserContext);
+console.log(userData);
 
   const navLinkClass = ({ isActive }) =>`uppercase ${isActive ? "text-amber-300" : "text-amber-100" }`
   const navigate=useNavigate()
@@ -36,6 +37,11 @@ export const Header = () => {
 
           <NavLink to="/products" className={navLinkClass}>Termékek</NavLink>
 
+          
+        {userData && userData?.role === "admin" &&
+          <NavLink to="/admin" className={navLinkClass}>Admin</NavLink>
+        }
+
         {isLoggedIn  ?
         <>
           <NavLink to="/add-product" className={navLinkClass}>
@@ -43,13 +49,17 @@ export const Header = () => {
           </NavLink>
 
           <div className="w-10 rounded-full ">
-             <img className='rounded-full' src={user.photoURL} alt={user.displayName} />
+           {userData?.photoURL &&   <img key={userData.photoURL} className='rounded-full' src={userData.photoURL} alt={userData.name} 
+            onLoad={() => console.log("Profilkép betöltve")}
+            onError={() => console.log("Profilkép betöltési hiba")}
+           /> }
           </div>
           <button className="text-amber-100" onClick={handleLogout} ><MdLogout /></button>
           </>
         :
            <NavLink to="/login"  className={navLinkClass}><MdLogin /></NavLink>
         }
+
         
         </div>
 

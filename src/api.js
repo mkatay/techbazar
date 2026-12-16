@@ -62,12 +62,14 @@ export const addProduct = async (product) => {
                                             */
 
 export const getProductsRealtime = (callback, filter = {}) => {
+  console.log(filter);
+  
   let productsQuery = collection(db, "products");
   const conditions = [];
   if (filter.categoryId) conditions.push(where("categoryId", "==", filter.categoryId))
   if (filter.searchedTitle) {
-    conditions.push(where("title", ">=", filter.searchedTitle));
-    conditions.push(where("title", "<=", filter.searchedTitle  + "\uf8ff"));//hogy a keresett szöveggel kezdődő címeket is megkapopjuk
+    conditions.push(where("title_tolowercase", ">=", filter.searchedTitle.toLowerCase()));
+    conditions.push(where("title_tolowercase", "<=", filter.searchedTitle.toLowerCase()  + "\uf8ff"));//hogy a keresett szöveggel kezdődő címeket is megkapjuk
   }
   if (conditions.length > 0) productsQuery = query(productsQuery, ...conditions)
   return onSnapshot(productsQuery, (snapshot) => {
@@ -75,3 +77,16 @@ export const getProductsRealtime = (callback, filter = {}) => {
     callback(productList);
   });
 };
+
+
+
+export const getUserContact=async (userId)=>{
+  console.log("userId:", userId);
+  try {
+    const result=await getDoc(doc(db,"users",userId))
+    if(result.exists()) return result.data()
+  } catch (error) {
+     console.log(error.message);
+  }
+
+}
